@@ -1763,6 +1763,45 @@ img {
 @media (prefers-reduced-motion: reduce) {
     .deal-sprinkle { animation-duration: .01ms; animation-delay: 0ms; }
 }
+
+/* A slow gold sheen travels through the four principal page headings. */
+.hero h1,
+.deals-section .section-heading h2,
+.menu-section .section-heading h2,
+.checkout-section .section-heading h2 {
+    color: #e6c577;
+    background-image: linear-gradient(105deg,
+        #b7832d 0%,
+        #d8b35f 26%,
+        #fff0bd 47%,
+        #d2a746 66%,
+        #a87320 100%);
+    background-size: 240% 100%;
+    background-position: 0% 50%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: headingGoldSheen 7s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 8px rgba(204, 157, 57, .14));
+}
+.hero h1 span { color: transparent; -webkit-text-fill-color: transparent; }
+@keyframes headingGoldSheen {
+    from { background-position: 0% 50%; filter: drop-shadow(0 0 5px rgba(204,157,57,.1)); }
+    to { background-position: 100% 50%; filter: drop-shadow(0 0 11px rgba(225,180,76,.23)); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hero h1,
+    .deals-section .section-heading h2,
+    .menu-section .section-heading h2,
+    .checkout-section .section-heading h2 {
+        animation: none;
+        background-position: 50% 50%;
+    }
+}
+.hero h1 {
+    line-height: 1.12;
+    padding-bottom: .08em;
+}
 /* Persistent metallic edge glow and a clear savings callout after application. */
 .deal-card.deal-golden { --deal-applied-glow: rgba(255,220,112,.48); --deal-applied-border: rgba(255,231,163,.95); }
 .deal-card.deal-silver { --deal-applied-glow: rgba(230,239,244,.46); --deal-applied-border: rgba(255,255,255,.92); }
