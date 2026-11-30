@@ -723,39 +723,83 @@ function endOfMonth() {
 }
 
 const deals = [
-    {
-        key: "golden",
-        title: "Golden Deal",
-        frequency: "Monthly",
-        tag: "25% OFF",
-        description: "25% off one starter + one main-course combo.",
-        eligible: "One starter and one main course",
-        code: "Gold25Au",
-        deadline: endOfMonth()
-    },
-    {
-        key: "silver",
-        title: "Silver Deal",
-        frequency: "Weekly",
-        tag: "20% OFF",
-        description: "20% off two soups ordered together.",
-        eligible: "Any 2 soups",
-        code: "Silv20Ag",
-        deadline: endOfWeek()
-    },
-    {
-        key: "bronze",
-        title: "Bronze Deal",
-        frequency: "Daily",
-        tag: "10% OFF",
-        description: "10% off beverages for today.",
-        eligible: "Any mocktail or beverage",
-        code: "Bron10Ct",
-        deadline: endOfDay()
-    }
+    { key: "golden", title: "Golden Deal", frequency: "Monthly", tag: "25% OFF", discount: 25, code: "Gold25Au" },
+    { key: "silver", title: "Silver Deal", frequency: "Weekly", tag: "20% OFF", discount: 20, code: "Silv20Ag" },
+    { key: "bronze", title: "Bronze Deal", frequency: "Daily", tag: "10% OFF", discount: 10, code: "Bron10Ct" }
 ];
 
 const dealsContainer = document.getElementById("deals-container");
+
+const monthlyOffers = [
+    { name: "Jazzy January", groups: [{ filter: "beverage", count: 2, label: "beverage" }] },
+    { name: "Flavourful February", groups: [{ filter: "main", count: 3, label: "main-course item" }] },
+    { name: "Mellow March", groups: [{ filter: "soup", count: 2, label: "soup" }] },
+    { name: "Appetizing April", groups: [{ filter: "starter", count: 3, label: "starter" }] },
+    { name: "Meaty May", groups: [{ filter: "nonVeg", count: 3, label: "non-veg item" }] },
+    { name: "Juicy June", groups: [{ filter: "mocktail", count: 2, label: "mocktail" }] },
+    { name: "Jovial July", groups: [{ filter: "indian", count: 3, label: "Indian item" }] },
+    { name: "Ambrosial August", groups: [{ filter: "continental", count: 3, label: "continental item" }] },
+    { name: "Serene September", groups: [{ filter: "beverage", count: 1, label: "beverage" }, { filter: "soup", count: 1, label: "soup" }] },
+    { name: "Organic October", groups: [{ filter: "veg", count: 3, label: "veg item" }] },
+    { name: "Nourishing November", groups: [{ filter: "mocktail", count: 1, label: "mocktail" }, { filter: "beverage", count: 1, label: "beverage" }] },
+    { name: "Divine December", groups: [{ filter: "dessert", count: 2, label: "dessert" }] }
+];
+
+const weeklyOffers = [
+    { name: "Starter + Main", groups: [{ filter: "starter", count: 1, label: "starter" }, { filter: "main", count: 1, label: "main-course item" }] },
+    { name: "Indian + Continental", groups: [{ filter: "indian", count: 1, label: "Indian item" }, { filter: "continental", count: 1, label: "continental item" }] },
+    { name: "Veg + Non-Veg", groups: [{ filter: "veg", count: 1, label: "veg item" }, { filter: "nonVeg", count: 1, label: "non-veg item" }] },
+    { name: "Dessert Delight", groups: [{ filter: "dessert", count: 1, label: "dessert" }] }
+];
+
+const dailyOffers = [
+    { name: "Succulent Sunday", groups: [{ filter: "nonVeg", count: 1, label: "non-veg item" }] },
+    { name: "Mouthwatering Monday", groups: [{ filter: "starter", count: 1, label: "starter" }] },
+    { name: "Tasty Tuesday", groups: [{ filter: "dessert", count: 1, label: "dessert" }] },
+    { name: "Wholesome Wednesday", groups: [{ filter: "veg", count: 1, label: "veg item" }] },
+    { name: "Thrilling Thursday", groups: [{ filter: "beverage", count: 1, label: "beverage" }] },
+    { name: "Fresh Friday", groups: [{ filter: "mocktail", count: 1, label: "mocktail" }] },
+    { name: "Savoury Saturday", groups: [{ filter: "main", count: 1, label: "main-course item" }] }
+];
+
+function getISOWeekInfo(date = new Date()) {
+    const thursday = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+    thursday.setUTCDate(thursday.getUTCDate() + 4 - (thursday.getUTCDay() || 7));
+    const year = thursday.getUTCFullYear();
+    const firstThursday = new Date(Date.UTC(year, 0, 4));
+    firstThursday.setUTCDate(firstThursday.getUTCDate() + 4 - (firstThursday.getUTCDay() || 7));
+    return { year, week: 1 + Math.round((thursday - firstThursday) / 604800000) };
+}
+
+function getDealPeriodKey(key, date = new Date()) {
+    if (key === "golden") return `${date.getFullYear()}-${date.getMonth()}`;
+    if (key === "silver") {
+        const { year, week } = getISOWeekInfo(date);
+        return `${year}-W${week}`;
+    }
+    return `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
+}
+
+function getDealOffer(key, date = new Date()) {
+    if (key === "golden") return { ...monthlyOffers[date.getMonth()], deadline: endOfMonth() };
+    if (key === "silver") {
+        const { week } = getISOWeekInfo(date);
+        const offer = weeklyOffers[(week - 1) % weeklyOffers.length];
+        return { ...offer, name: `Week ${week} · ${offer.name}`, deadline: endOfWeek() };
+    }
+    return { ...dailyOffers[date.getDay()], deadline: endOfDay() };
+}
+
+function formatRequirement(group, count = group.count) {
+    const noun = count === 1 ? group.label : `${group.label}s`;
+    return `${count} ${noun}`;
+}
+
+function getDealPeriodSnapshot() {
+    return Object.fromEntries(deals.map(deal => [deal.key, getDealPeriodKey(deal.key)]));
+}
+
+let activeDealPeriods = getDealPeriodSnapshot();
 
 function timerText(end) {
     let t = Math.max(0, end - Date.now());
@@ -767,41 +811,64 @@ function timerText(end) {
     return `${d}d ${String(h).padStart(2, "0")}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
 }
 
+function matchesDealFilter(item, filter) {
+    const matches = {
+        beverage: food => food.category === "beverages",
+        main: food => food.category.endsWith("-main"),
+        soup: food => food.category === "soups",
+        starter: food => food.category.endsWith("-starters"),
+        nonVeg: food => food.type === "non-veg",
+        mocktail: food => food.category === "mocktails",
+        indian: food => food.category.startsWith("indian-"),
+        continental: food => food.category.startsWith("continental-"),
+        veg: food => food.type === "veg",
+        dessert: food => food.category === "desserts"
+    };
+    return matches[filter](item);
+}
+
+function getDealQualification(key) {
+    const offer = getDealOffer(key);
+    const remaining = Object.fromEntries(Object.values(cart).map(item => [item.id, item.quantity]));
+    const missing = [];
+    const selected = [];
+
+    offer.groups.forEach(group => {
+        let need = group.count;
+        for (const item of Object.values(cart)) {
+            if (need <= 0) break;
+            if (!matchesDealFilter(item, group.filter) || remaining[item.id] <= 0) continue;
+            const used = Math.min(need, remaining[item.id]);
+            need -= used;
+            remaining[item.id] -= used;
+            selected.push({ item, quantity: used });
+        }
+        if (need > 0) {
+            const noun = need === 1 ? group.label : `${group.label}s`;
+            missing.push(`${need} more ${noun}`);
+        }
+    });
+
+    return { missing, selected };
+}
+
 function dealEligibility(key) {
-    const list = Object.values(cart);
-
-    if (key === "golden") {
-        return list.some(x => ["indian-starters", "continental-starters"].includes(x.category) && x.quantity > 0) &&
-            list.some(x => ["indian-main", "continental-main"].includes(x.category) && x.quantity > 0)
-            ? ""
-            : "Add a starter and a main course first.";
-    }
-
-    if (key === "silver") {
-        return list.filter(x => x.category === "soups")
-            .reduce((n, x) => n + x.quantity, 0) >= 2
-            ? ""
-            : "Add at least two soups first.";
-    }
-
-    if (key === "bronze") {
-        return list.some(x => ["mocktails", "beverages"].includes(x.category) && x.quantity > 0)
-            ? ""
-            : "Add a mocktail or beverage first.";
-    }
-
-    return "";
+    const { missing } = getDealQualification(key);
+    return missing.length ? `Add ${missing.join(" and ")} to use this deal.` : "";
 }
 
 function renderDeals() {
-    dealsContainer.innerHTML = deals.map(d => `
+    dealsContainer.innerHTML = deals.map(d => {
+        const offer = getDealOffer(d.key);
+        const requirement = offer.groups.map(group => formatRequirement(group)).join(" + ");
+        return `
         <article class="deal-card deal-${d.key} ${appliedDeals[d.key] ? "is-applied" : ""}">
             <span class="deal-badge">${d.tag}</span>
             <span class="deal-frequency">${d.frequency}</span>
-            <h3>${d.title}</h3>
-            <p>${d.description}</p>
-            <p><strong>Applies to:</strong> ${d.eligible}</p>
-            <p>Expires in: <strong id="timer-${d.key}">${timerText(d.deadline)}</strong></p>
+            <h3>${offer.name}</h3>
+            <p>${d.title}: ${d.discount}% off when you order ${requirement} together.</p>
+            <p><strong>Applies to:</strong> ${requirement}</p>
+            <p>Expires in: <strong id="timer-${d.key}">${timerText(offer.deadline)}</strong></p>
 
             <div class="deal-code-row">
                 <input
@@ -827,13 +894,25 @@ function renderDeals() {
             >${dealMessages[d.key]}</p>
             <p class="deal-savings" id="deal-savings-${d.key}" aria-live="polite"></p>
         </article>
-    `).join("");
+    `;
+    }).join("");
 }
 
 function updateDealTimers() {
+    const periods = getDealPeriodSnapshot();
+    const periodChanged = deals.some(deal => periods[deal.key] !== activeDealPeriods[deal.key]);
+    if (periodChanged) {
+        activeDealPeriods = periods;
+        appliedDeals = { golden: false, silver: false, bronze: false };
+        dealMessages = { golden: "", silver: "", bronze: "" };
+        dealMessageColors = { golden: "", silver: "", bronze: "" };
+        renderDeals();
+        renderCart();
+    }
+
     deals.forEach(d => {
         const el = document.getElementById(`timer-${d.key}`);
-        if (el) el.textContent = timerText(d.deadline);
+        if (el) el.textContent = timerText(getDealOffer(d.key).deadline);
     });
 }
 
@@ -913,33 +992,11 @@ dealsContainer.addEventListener("click", e => {
 
 function getDealSavings(key) {
     if (!appliedDeals[key] || dealEligibility(key)) return 0;
-
-    const items = Object.values(cart);
-    if (key === "golden") {
-        const starter = items.find(item => ["indian-starters", "continental-starters"].includes(item.category));
-        const main = items.find(item => ["indian-main", "continental-main"].includes(item.category));
-        return starter && main ? (starter.price + main.price) * .25 : 0;
-    }
-
-    if (key === "silver") {
-        let need = 2;
-        let eligibleTotal = 0;
-        for (const soup of items.filter(item => item.category === "soups")) {
-            const quantity = Math.min(need, soup.quantity);
-            eligibleTotal += quantity * soup.price;
-            need -= quantity;
-            if (!need) break;
-        }
-        return eligibleTotal * .2;
-    }
-
-    if (key === "bronze") {
-        return items
-            .filter(item => ["mocktails", "beverages"].includes(item.category))
-            .reduce((sum, item) => sum + item.price * item.quantity, 0) * .1;
-    }
-
-    return 0;
+    const deal = deals.find(entry => entry.key === key);
+    const { selected } = getDealQualification(key);
+    const qualifyingSubtotal = selected.reduce((sum, selection) =>
+        sum + selection.item.price * selection.quantity, 0);
+    return qualifyingSubtotal * deal.discount / 100;
 }
 
 function getDealDiscount() {
