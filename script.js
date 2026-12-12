@@ -210,7 +210,7 @@ const menuItems = [
         type: "veg",
         price: 300,
         description: "Slow-cooked black lentils finished with butter and cream.",
-        image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80"
+        image: "https://sinfullyspicy.com/wp-content/uploads/2015/03/1200-by-1200-images-1.jpg"
     },
     {
         id: 22,
