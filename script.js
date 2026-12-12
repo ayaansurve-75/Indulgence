@@ -134,10 +134,19 @@ const menuItems = [
         description: "Indian tea brewed with aromatic spices.",
         image: "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=800&q=80"
     },
+    {
+        id: 14,
+        name: "Cold Coffee",
+        category: "beverages",
+        type: "veg",
+        price: 180,
+        description: "Rich espresso blended with chilled milk and ice.",
+        image: "hhttps://mytastycurry.com/wp-content/uploads/2020/04/Cafe-style-cold-coffee-with-icecream.jpg"
+    },
 
     // INDIAN STARTERS — VEG
     {
-        id: 14,
+        id: 15,
         name: "Paneer Tikka",
         category: "indian-starters",
         type: "veg",
@@ -146,7 +155,7 @@ const menuItems = [
         image: "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=800&q=80"
     },
     {
-        id: 15,
+        id: 16,
         name: "Hara Bhara Kebab",
         category: "indian-starters",
         type: "veg",
@@ -155,7 +164,7 @@ const menuItems = [
         image: "https://media.istockphoto.com/id/1049733598/photo/hara-bhara-kebab.webp?a=1&b=1&s=612x612&w=0&k=20&c=gzfKBlBmhD40Pzqv4bKEDlr_9aT05St_qTAYVghSu8g="
     },
     {
-        id: 16,
+        id: 17,
         name: "Crispy Corn",
         category: "indian-starters",
         type: "veg",
@@ -166,7 +175,7 @@ const menuItems = [
 
     // INDIAN STARTERS — NON-VEG
     {
-        id: 17,
+        id: 18,
         name: "Chicken Tikka",
         category: "indian-starters",
         type: "non-veg",
@@ -175,7 +184,7 @@ const menuItems = [
         image: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80"
     },
     {
-        id: 18,
+        id: 19,
         name: "Seekh Kebab",
         category: "indian-starters",
         type: "non-veg",
@@ -184,7 +193,7 @@ const menuItems = [
         image: "https://images.unsplash.com/photo-1708782341231-426344114ace?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
     },
     {
-        id: 19,
+        id: 20,
         name: "Fish Tikka",
         category: "indian-starters",
         type: "non-veg",
@@ -195,7 +204,7 @@ const menuItems = [
 
     // INDIAN MAIN COURSE — VEG
     {
-        id: 20,
+        id: 21,
         name: "Paneer Butter Masala",
         category: "indian-main",
         type: "veg",
@@ -204,7 +213,7 @@ const menuItems = [
         image: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=800&q=80"
     },
     {
-        id: 21,
+        id: 22,
         name: "Dal Makhani",
         category: "indian-main",
         type: "veg",
@@ -213,7 +222,7 @@ const menuItems = [
         image: "https://sinfullyspicy.com/wp-content/uploads/2015/03/1200-by-1200-images-1.jpg"
     },
     {
-        id: 22,
+        id: 23,
         name: "Veg Biryani",
         category: "indian-main",
         type: "veg",
@@ -222,7 +231,7 @@ const menuItems = [
         image: "https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=800&q=80"
     },
         {
-        id: 23,
+        id: 24,
         name: "Butter Chicken",
         category: "indian-main",
         type: "non-veg",
@@ -231,7 +240,7 @@ const menuItems = [
         image: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=80"
     },
     {
-        id: 24,
+        id: 25,
         name: "Chicken Biryani",
         category: "indian-main",
         type: "non-veg",
@@ -240,7 +249,7 @@ const menuItems = [
         image: "https://media.istockphoto.com/id/1305451864/photo/biryani.webp?a=1&b=1&s=612x612&w=0&k=20&c=g7HgBCyysc-9lryBAFQIXO4-xEvAw9BRe0a_WideQsc="
     },
     {
-        id: 25,
+        id: 26,
         name: "Mutton Rogan Josh",
         category: "indian-main",
         type: "non-veg",
@@ -251,7 +260,7 @@ const menuItems = [
 
     // CONTINENTAL STARTERS — VEG
     {
-        id: 26,
+        id: 27,
         name: "Cheese Garlic Bread",
         category: "continental-starters",
         type: "veg",
@@ -260,7 +269,7 @@ const menuItems = [
         image: "https://images.unsplash.com/photo-1761344788266-5f6957aeea33?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
     },
     {
-        id: 27,
+        id: 28,
         name: "Bruschetta",
         category: "continental-starters",
         type: "veg",
@@ -269,7 +278,7 @@ const menuItems = [
         image: "https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?auto=format&fit=crop&w=800&q=80"
     },
     {
-        id: 28,
+        id: 29,
         name: "Loaded Nachos",
         category: "continental-starters",
         type: "veg",
@@ -280,7 +289,7 @@ const menuItems = [
 
     // CONTINENTAL STARTERS — NON-VEG
     {
-        id: 29,
+        id: 30,
         name: "Chicken Wings",
         category: "continental-starters",
         type: "non-veg",
@@ -289,7 +298,7 @@ const menuItems = [
         image: "https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=800&q=80"
     },
     {
-        id: 30,
+        id: 31,
         name: "Chicken Nuggets",
         category: "continental-starters",
         type: "non-veg",
@@ -300,7 +309,7 @@ const menuItems = [
 
     // CONTINENTAL MAIN COURSE — VEG
     {
-        id: 31,
+        id: 32,
         name: "Alfredo Pasta",
         category: "continental-main",
         type: "veg",
@@ -309,7 +318,7 @@ const menuItems = [
         image: "https://images.unsplash.com/photo-1662197480393-2a82030b7b83?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
     },
     {
-        id: 32,
+        id: 33,
         name: "Margherita Pizza",
         category: "continental-main",
         type: "veg",
@@ -318,7 +327,7 @@ const menuItems = [
         image: "https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=800&q=80"
     },
     {
-        id: 33,
+        id: 34,
         name: "Veg Lasagna",
         category: "continental-main",
         type: "veg",
@@ -329,7 +338,7 @@ const menuItems = [
 
     // CONTINENTAL MAIN COURSE — NON-VEG
     {
-        id: 34,
+        id: 35,
         name: "Chicken Steak",
         category: "continental-main",
         type: "non-veg",
@@ -338,7 +347,7 @@ const menuItems = [
         image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
     },
         {
-        id: 35,
+        id: 36,
         name: "Chicken Alfredo",
         category: "continental-main",
         type: "non-veg",
@@ -347,7 +356,7 @@ const menuItems = [
         image: "https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=800&q=80"
     },
     {
-        id: 36,
+        id: 37,
         name: "Fish and Chips",
         category: "continental-main",
         type: "non-veg",
@@ -358,7 +367,7 @@ const menuItems = [
 
     // DESSERTS
     {
-        id: 37,
+        id: 38,
         name: "Chocolate Lava Cake",
         category: "desserts",
         type: "veg",
@@ -367,7 +376,7 @@ const menuItems = [
         image: "https://images.unsplash.com/photo-1505252929202-c4f39cda4d49?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
     },
     {
-        id: 38,
+        id: 39,
         name: "New York Cheesecake",
         category: "desserts",
         type: "veg",
@@ -376,7 +385,7 @@ const menuItems = [
         image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80"
     },
     {
-        id: 39,
+        id: 40,
         name: "Gulab Jamun",
         category: "desserts",
         type: "veg",
@@ -385,7 +394,7 @@ const menuItems = [
         image: "https://images.unsplash.com/photo-1681476747916-8a8fc7e2001e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
     },
     {
-        id: 40,
+        id: 41,
         name: "Brownie with Ice Cream",
         category: "desserts",
         type: "veg",
