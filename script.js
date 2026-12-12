@@ -141,7 +141,7 @@ const menuItems = [
         type: "veg",
         price: 180,
         description: "Rich espresso blended with chilled milk and ice.",
-        image: "hhttps://mytastycurry.com/wp-content/uploads/2020/04/Cafe-style-cold-coffee-with-icecream.jpg"
+        image: "https://mytastycurry.com/wp-content/uploads/2020/04/Cafe-style-cold-coffee-with-icecream.jpg"
     },
 
     // INDIAN STARTERS — VEG
