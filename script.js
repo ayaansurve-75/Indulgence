@@ -975,12 +975,12 @@ dealsContainer.addEventListener("click", e => {
 
     if (!entered) {
         appliedDeals[key] = false;
-        dealMessages[key] = "No deal code entered. Please Enter a deal code and try again.";
+        dealMessages[key] = "No deal code entered. Please Enter a code and try again.";
         dealMessageColors[key] = "#d8a2a2";
     }
     else if (entered !== deal.code) {
         appliedDeals[key] = false;
-        dealMessages[key] = "That code is incorrect. Please check the code and try again.";
+        dealMessages[key] = "Invalid deal code. Please check the code and try again.";
         dealMessageColors[key] = "#d8a2a2";
     }
     else if (reason) {
